@@ -40,6 +40,12 @@ setopt HIST_IGNORE_SPACE    # don't record commands prefixed with a space
 export EDITOR="code --wait"
 export VISUAL="$EDITOR"
 
+# Obsidian notes vault — `notes` opens it in VS Code.
+# The vault carries its own .vscode/settings.json (purple chrome) so the
+# window is visually distinct from project windows.
+export NOTES_DIR="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
+notes() { code "$NOTES_DIR" "$@" }
+
 # fnm (node versions)
 _has fnm && eval "$(fnm env --use-on-cd --shell zsh)"
 
@@ -76,3 +82,9 @@ fi
 
 # Machine-local settings (Flutter, adb, etc) — see .zshrc.local.example
 [[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]] && . "$HOME/.dart-cli-completion/zsh-config.zsh" || true
+## [/Completion]
+

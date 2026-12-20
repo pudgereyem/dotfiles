@@ -27,7 +27,20 @@ ln -sfnv "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
 ln -sfnv "$DOTFILES_DIR/.gitignore_global" "$HOME/.gitignore_global"
 ln -sfnv "$DOTFILES_DIR/starship.toml" "$HOME/.config/starship.toml"
 
-# Seed machine-local zsh config on first run (never overwritten)
+# Seed machine-local config on first run (never overwritten)
 if [ ! -e "$HOME/.zshrc.local" ]; then
   cp -v "$DOTFILES_DIR/.zshrc.local.example" "$HOME/.zshrc.local"
+fi
+if [ ! -e "$HOME/.gitconfig.local" ]; then
+  cp -v "$DOTFILES_DIR/.gitconfig.local.example" "$HOME/.gitconfig.local"
+fi
+
+# Claude Code config — settings, skills, agents, commands — lives in its own
+# private repo, because ~/.claude/settings.json holds work-specific detail that
+# must not be published. This repo stays public and only delegates to it.
+CLAUDE_CONFIG_DIR="$HOME/code/claude-config"
+if [ -x "$CLAUDE_CONFIG_DIR/install.sh" ]; then
+  "$CLAUDE_CONFIG_DIR/install.sh"
+else
+  echo "skipped Claude config: clone pudgereyem/claude-config to $CLAUDE_CONFIG_DIR" >&2
 fi

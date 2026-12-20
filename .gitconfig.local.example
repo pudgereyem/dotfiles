@@ -1,0 +1,18 @@
+# ~/.gitconfig.local — machine-specific git config, included by .gitconfig.
+# Copy to ~/.gitconfig.local on a new machine and keep what applies:
+#
+#   cp .gitconfig.local.example ~/.gitconfig.local
+#
+# Keep client-specific remotes and per-machine identities here, never in the
+# committed .gitconfig — this repository is public.
+
+# Push over SSH even when a remote is cloned over HTTPS:
+# [url "git@gitlab.com:org/repo.git"]
+# 	insteadOf = https://gitlab.com/org/repo.git
+
+# On a headless machine (no 1Password desktop app to approve key use), sign
+# with an on-disk key instead of the 1Password SSH agent:
+# [gpg "ssh"]
+# 	program =
+# [commit]
+# 	gpgsign = false

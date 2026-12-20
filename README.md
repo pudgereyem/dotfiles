@@ -33,19 +33,56 @@ Dotfiles used by @pudgereyem.
    gh auth login
    ```
    Git uses `gh` as its credential helper, so this covers git push/pull too.
-5. Optional: turn on commit signing via 1Password — steps are commented
+   Grant access to any organisation whose repositories you need to push to.
+5. Clone the private Claude Code config and link it (needs the sign-in above):
+   ```sh
+   git clone https://github.com/pudgereyem/claude-config ~/code/claude-config
+   ~/code/claude-config/install.sh
+   ```
+   Re-running the dotfiles `install.sh` picks it up from then on. See that
+   repo's README for why it is separate and private.
+6. Optional: turn on commit signing via 1Password — steps are commented
    inline in `.gitconfig`.
-6. Review and run the OSX settings (see below), then log out/in.
+7. Review and run the OSX settings (see below), then log out/in.
 
 Re-running `./install.sh` later is idempotent — it re-applies everything safely.
 
-### Local shell config
+### Local config
 
-Machine-specific paths (Flutter, adb, etc) go in `~/.zshrc.local`, which `.zshrc` sources if present. `install.sh` seeds it from the example on first run:
+This repository is public, so anything machine- or client-specific stays out of it
+and goes in a local file instead. `install.sh` seeds both from their examples on
+first run and never overwrites them afterwards.
+
+| File | Sourced by | Holds |
+| - | - | - |
+| `~/.zshrc.local` | `.zshrc` | Machine-specific paths (Flutter, adb, …) |
+| `~/.gitconfig.local` | `.gitconfig` (last `[include]`, so it overrides) | Client remotes, `insteadOf` rules, per-machine signing |
 
 ```sh
 cp .zshrc.local.example ~/.zshrc.local
+cp .gitconfig.local.example ~/.gitconfig.local
 ```
+
+### Headless machines
+
+On a machine with nobody at the keyboard (an always-on agent host, a build box),
+deviate from the setup above in three places:
+
+1. **Skip the 1Password SSH agent** in step 1. It needs the desktop app unlocked
+   and approves each key use interactively, so `git push` hangs. Use an on-disk
+   key instead: `ssh-keygen -t ed25519`, then add it to GitHub and GitLab.
+2. **Skip commit signing** (step 5) for the same reason.
+3. **Keep git off the GUI editor** in `~/.zshrc.local`. `EDITOR="code --wait"`
+   never returns when nobody can close the window, and git is what opens it
+   unattended (`commit` without `-m`, `rebase -i`, a merge conflict):
+   ```sh
+   export GIT_EDITOR="vim"
+   ```
+   That leaves `EDITOR` alone, so VS Code still opens when you sit down at the
+   machine yourself — only git stops waiting on it. Override `EDITOR` too if the
+   machine has no GUI session at all.
+
+Also skip the GUI casks in the `Brewfile` that such a machine can't use.
 
 ### OSX settings
 
