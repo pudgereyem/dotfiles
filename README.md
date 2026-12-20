@@ -33,9 +33,17 @@ Dotfiles used by @pudgereyem.
    gh auth login
    ```
    Git uses `gh` as its credential helper, so this covers git push/pull too.
-5. Optional: turn on commit signing via 1Password — steps are commented
+   Grant access to any organisation whose repositories you need to push to.
+5. Clone the private Claude Code config and link it (needs the sign-in above):
+   ```sh
+   git clone https://github.com/pudgereyem/claude-config ~/code/claude-config
+   ~/code/claude-config/install.sh
+   ```
+   Re-running the dotfiles `install.sh` picks it up from then on. See that
+   repo's README for why it is separate and private.
+6. Optional: turn on commit signing via 1Password — steps are commented
    inline in `.gitconfig`.
-6. Review and run the OSX settings (see below), then log out/in.
+7. Review and run the OSX settings (see below), then log out/in.
 
 Re-running `./install.sh` later is idempotent — it re-applies everything safely.
 
