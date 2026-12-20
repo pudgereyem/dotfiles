@@ -7,7 +7,10 @@ Dotfiles used by @pudgereyem.
 - Installs Homebrew (if missing) and everything in the `Brewfile` (CLI tools, apps, fonts)
 - Installs and configures zsh (oh-my-zsh + plugins, starship prompt)
 - Installs Node via `fnm` and a default Python via `uv`
-- Symlinks `.zshrc`, `.gitconfig` and `.gitignore_global` into `~`
+- Symlinks `.zshenv`, `.zshrc`, `.gitconfig` and `.gitignore_global` into `~`
+- Puts Homebrew, `fnm`'s node and `uv`'s python on PATH for **non-interactive**
+  shells too (`.zshenv`), so ssh commands, LaunchAgents and agent sessions don't
+  hit `command not found` for tools that work fine when you type them
 - Points iTerm2 at the profile in `iterm2_profile/`
 - Sets a few OSX settings (optional)
 

@@ -22,6 +22,7 @@ fi
 
 # Symlink dotfiles
 mkdir -p "$HOME/.config"
+ln -sfnv "$DOTFILES_DIR/.zshenv" "$HOME/.zshenv"
 ln -sfnv "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 ln -sfnv "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
 ln -sfnv "$DOTFILES_DIR/.gitignore_global" "$HOME/.gitignore_global"
