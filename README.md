@@ -39,13 +39,40 @@ Dotfiles used by @pudgereyem.
 
 Re-running `./install.sh` later is idempotent — it re-applies everything safely.
 
-### Local shell config
+### Local config
 
-Machine-specific paths (Flutter, adb, etc) go in `~/.zshrc.local`, which `.zshrc` sources if present. `install.sh` seeds it from the example on first run:
+This repository is public, so anything machine- or client-specific stays out of it
+and goes in a local file instead. `install.sh` seeds both from their examples on
+first run and never overwrites them afterwards.
+
+| File | Sourced by | Holds |
+| - | - | - |
+| `~/.zshrc.local` | `.zshrc` | Machine-specific paths (Flutter, adb, …) |
+| `~/.gitconfig.local` | `.gitconfig` (last `[include]`, so it overrides) | Client remotes, `insteadOf` rules, per-machine signing |
 
 ```sh
 cp .zshrc.local.example ~/.zshrc.local
+cp .gitconfig.local.example ~/.gitconfig.local
 ```
+
+### Headless machines
+
+On a machine with nobody at the keyboard (an always-on agent host, a build box),
+deviate from the setup above in three places:
+
+1. **Skip the 1Password SSH agent** in step 1. It needs the desktop app unlocked
+   and approves each key use interactively, so `git push` hangs. Use an on-disk
+   key instead: `ssh-keygen -t ed25519`, then add it to GitHub and GitLab.
+2. **Skip commit signing** (step 5) for the same reason.
+3. **Set a non-blocking editor** in `~/.zshrc.local` — `EDITOR="code --wait"`
+   never returns when no one can close the window:
+   ```sh
+   export EDITOR="vim"
+   export VISUAL="$EDITOR"
+   export GIT_EDITOR="$EDITOR"
+   ```
+
+Also skip the GUI casks in the `Brewfile` that such a machine can't use.
 
 ### OSX settings
 

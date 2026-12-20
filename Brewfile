@@ -17,6 +17,9 @@ brew "zoxide"
 brew "jq"
 brew "git-delta"
 brew "lazygit"
+brew "tmux"       # keeps `claude remote-control` servers alive between connections
+brew "tailscale"  # reach other machines and their dev-server ports
+brew "mosh"       # terminal that survives network changes and sleep
 brew "cocoapods" # Flutter iOS/macOS plugin support
 
 # Apps
