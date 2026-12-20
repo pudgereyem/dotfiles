@@ -9,3 +9,8 @@ export PATH="$PATH:$HOME/.pub-cache/bin"
 
 # adb (installed with Android Studio)
 export PATH="$PATH:$HOME/Library/Android/sdk/platform-tools"
+
+# Headless / always-on machines: git must never block on a GUI editor that
+# nobody is there to close. Leaves EDITOR alone, so VS Code still opens when
+# you sit down at the machine yourself. See "Headless machines" in the README.
+# export GIT_EDITOR="vim"

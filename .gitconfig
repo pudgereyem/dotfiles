@@ -72,3 +72,10 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
+
+# Machine-specific config (client remotes, per-machine identities) lives in
+# ~/.gitconfig.local, which is never committed. Last include wins, so values
+# there override the ones above. Git ignores the file if it doesn't exist.
+# See .gitconfig.local.example.
+[include]
+	path = ~/.gitconfig.local
