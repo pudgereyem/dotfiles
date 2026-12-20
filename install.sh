@@ -35,23 +35,12 @@ if [ ! -e "$HOME/.gitconfig.local" ]; then
   cp -v "$DOTFILES_DIR/.gitconfig.local.example" "$HOME/.gitconfig.local"
 fi
 
-# Merge the shared Claude Code permission rules into ~/.claude/settings.json.
-# Not a symlink: that file also holds machine-local keys (autoMode environment,
-# client details) that must stay out of this public repo. jq's `*` deep-merges
-# with the base file winning, so re-running is idempotent.
-if command -v jq &>/dev/null; then
-  mkdir -p "$HOME/.claude"
-  [ -e "$HOME/.claude/settings.json" ] || echo '{}' > "$HOME/.claude/settings.json"
-  claude_settings_tmp="$(mktemp)"
-  if jq -s '.[0] * .[1]' \
-      "$HOME/.claude/settings.json" \
-      "$DOTFILES_DIR/.claude/settings.base.json" > "$claude_settings_tmp"; then
-    mv "$claude_settings_tmp" "$HOME/.claude/settings.json"
-    echo "merged Claude Code settings into $HOME/.claude/settings.json"
-  else
-    rm -f "$claude_settings_tmp"
-    echo "skipped Claude Code settings: could not merge JSON" >&2
-  fi
+# Claude Code config — settings, skills, agents, commands — lives in its own
+# private repo, because ~/.claude/settings.json holds work-specific detail that
+# must not be published. This repo stays public and only delegates to it.
+CLAUDE_CONFIG_DIR="$HOME/code/claude-config"
+if [ -x "$CLAUDE_CONFIG_DIR/install.sh" ]; then
+  "$CLAUDE_CONFIG_DIR/install.sh"
 else
-  echo "skipped Claude Code settings: jq not installed" >&2
+  echo "skipped Claude config: clone pudgereyem/claude-config to $CLAUDE_CONFIG_DIR" >&2
 fi
