@@ -33,6 +33,8 @@ if [ -z "${__ZSHENV_PATH_DONE:-}" ]; then
     eval "$(fnm env)"
   fi
 
-  # uv installs the default python/pip shims here.
+  # uv installs the default python/pip shims here; ~/bin holds hand-written
+  # scripts, including the ones LaunchAgents call.
   [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
+  [ -d "$HOME/bin" ] && export PATH="$HOME/bin:$PATH"
 fi
